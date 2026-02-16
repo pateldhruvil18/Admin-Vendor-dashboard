@@ -21,6 +21,7 @@ import { useVendors } from "../../hooks/useVendors";
 import { useVendorStatus } from "../../hooks/useVendorStatus";
 import { useVendorDelete } from "../../hooks/useVendorDelete";
 import { vendorColumns } from "./vendorColumns";
+import Footer from "../../components/Footer";
 
 import type { Vendor, VendorStatus } from "../../types/vendor";
 
@@ -156,52 +157,53 @@ export default function VendorListPage() {
 
   return (
     <>
-      <div className="flex flex-col h-full overflow-hidden">
+      <div className="h-full flex flex-col overflow-hidden">
 
-        {/* ================= HEADER ================= */}
-        <div className="shrink-0 space-y-6 p-6">
+        {/* ================= HEADER (FIXED) ================= */}
+        <div className="shrink-0 space-y-4 sm:space-y-6 p-3 sm:p-4 md:p-6 bg-gray-50 border-b">
 
-          <h1 className="text-2xl font-bold text-gray-800">
+          <h1 className="text-xl sm:text-2xl font-bold text-gray-800">
             Vendors Management
           </h1>
 
           {selectedVendors.length > 0 && (
-            <div className="flex flex-wrap items-center gap-3 bg-indigo-50 border border-indigo-200 p-4 rounded-xl shadow-sm">
-              <span className="text-sm font-semibold text-indigo-700">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3 bg-indigo-50 border border-indigo-200 p-3 sm:p-4 rounded-xl shadow-sm">
+              <span className="text-xs sm:text-sm font-semibold text-indigo-700 w-full sm:w-auto">
                 {selectedVendors.length} selected
               </span>
 
               <button
                 onClick={() => openBulkConfirm("active")}
-                className="px-4 py-2 text-sm bg-green-500 hover:bg-green-600 text-white rounded-lg transition"
+                className="flex-1 sm:flex-none px-3 sm:px-4 py-2 text-xs sm:text-sm bg-green-500 hover:bg-green-600 text-white rounded-lg transition"
               >
                 Set Active
               </button>
 
               <button
                 onClick={() => openBulkConfirm("suspended")}
-                className="px-4 py-2 text-sm bg-red-500 hover:bg-red-600 text-white rounded-lg transition"
+                className="flex-1 sm:flex-none px-3 sm:px-4 py-2 text-xs sm:text-sm bg-red-500 hover:bg-red-600 text-white rounded-lg transition"
               >
                 Set Suspended
               </button>
 
               <button
                 onClick={() => openBulkConfirm("delete")}
-                className="px-4 py-2 text-sm bg-gray-900 hover:bg-black text-white rounded-lg transition"
+                className="flex-1 sm:flex-none px-3 sm:px-4 py-2 text-xs sm:text-sm bg-gray-900 hover:bg-black text-white rounded-lg transition"
               >
                 Delete
               </button>
             </div>
           )}
 
-          <div className="bg-white rounded-xl shadow-sm p-4 flex flex-col md:flex-row gap-4 md:items-center md:justify-between">
+          {/* Search and Filter (FIXED) */}
+          <div className="bg-white rounded-xl shadow-sm p-3 sm:p-4 flex flex-col sm:flex-row gap-3 sm:gap-4 md:items-center md:justify-between">
             <input
               value={globalFilter}
               onChange={(e) =>
                 setGlobalFilter(e.target.value)
               }
               placeholder="Search vendors..."
-              className="w-full md:w-80 border border-gray-300 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-indigo-400 focus:outline-none"
+              className="w-full sm:flex-1 md:w-80 border border-gray-300 rounded-lg px-3 sm:px-4 py-2 text-xs sm:text-sm focus:ring-2 focus:ring-indigo-400 focus:outline-none"
             />
 
             <select
@@ -213,7 +215,7 @@ export default function VendorListPage() {
                   .getColumn("status")
                   ?.setFilterValue(e.target.value || undefined)
               }
-              className="w-full md:w-48 border border-gray-300 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-indigo-400 focus:outline-none"
+              className="w-full sm:w-auto sm:min-w-[200px] md:w-48 border border-gray-300 rounded-lg px-3 sm:px-4 py-2 pr-10 text-xs sm:text-sm focus:ring-2 focus:ring-indigo-400 focus:outline-none bg-white"
             >
               <option value="">All Status ({statusCounts.total})</option>
               <option value="active">Active ({statusCounts.active})</option>
@@ -223,13 +225,14 @@ export default function VendorListPage() {
           </div>
         </div>
 
-        {/* ================= TABLE AREA ================= */}
-        <div className="flex-1 min-h-0 px-6 pb-6">
+        {/* ================= SCROLLABLE TABLE AREA ================= */}
+        <div className="flex-1 min-h-0 p-3 sm:p-4 md:p-6 bg-gray-50">
 
           <div className="bg-white rounded-xl shadow-sm h-full flex flex-col overflow-hidden">
 
-            <div className="flex-1 overflow-y-auto">
-              <table className="min-w-full text-sm">
+            {/* ONLY TABLE BODY SCROLLS */}
+            <div className="flex-1 min-h-0 overflow-auto">
+              <table className="min-w-full text-xs sm:text-sm">
 
                 <thead className="bg-gray-50 border-b sticky top-0 z-10">
                   {table.getHeaderGroups().map((headerGroup) => (
@@ -237,7 +240,7 @@ export default function VendorListPage() {
                       {headerGroup.headers.map((header) => (
                         <th
                           key={header.id}
-                          className="px-6 py-4 text-left font-semibold text-gray-700 cursor-pointer select-none"
+                          className="px-3 sm:px-4 md:px-6 py-3 sm:py-4 text-left font-semibold text-gray-700 cursor-pointer select-none bg-gray-50"
                           onClick={header.column.getToggleSortingHandler()}
                         >
                           {flexRender(
@@ -262,7 +265,7 @@ export default function VendorListPage() {
                       {row.getVisibleCells().map((cell) => (
                         <td
                           key={cell.id}
-                          className="px-6 py-4"
+                          className="px-3 sm:px-4 md:px-6 py-3 sm:py-4"
                           onClick={(e) => {
                             if (cell.column.id === "select") {
                               e.stopPropagation();
@@ -282,16 +285,17 @@ export default function VendorListPage() {
               </table>
             </div>
 
-            <div className="border-t p-4 shrink-0 flex justify-between items-center">
+            {/* FIXED PAGINATION */}
+            <div className="border-t p-3 sm:p-4 shrink-0 flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-4 bg-white">
               <button
                 onClick={() => table.previousPage()}
                 disabled={!table.getCanPreviousPage()}
-                className="px-4 py-2 bg-indigo-500 text-white rounded disabled:bg-gray-300"
+                className="w-full sm:w-auto px-4 py-2 text-xs sm:text-sm bg-indigo-500 text-white rounded disabled:bg-gray-300 disabled:cursor-not-allowed"
               >
                 Previous
               </button>
 
-              <span>
+              <span className="text-xs sm:text-sm text-gray-600">
                 Page {table.getState().pagination.pageIndex + 1} of{" "}
                 {table.getPageCount()}
               </span>
@@ -299,7 +303,7 @@ export default function VendorListPage() {
               <button
                 onClick={() => table.nextPage()}
                 disabled={!table.getCanNextPage()}
-                className="px-4 py-2 bg-indigo-500 text-white rounded disabled:bg-gray-300"
+                className="w-full sm:w-auto px-4 py-2 text-xs sm:text-sm bg-indigo-500 text-white rounded disabled:bg-gray-300 disabled:cursor-not-allowed"
               >
                 Next
               </button>
@@ -308,6 +312,8 @@ export default function VendorListPage() {
           </div>
         </div>
       </div>
+
+            
 
       <ConfirmModal
         open={confirmOpen}

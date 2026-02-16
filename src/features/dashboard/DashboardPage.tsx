@@ -3,6 +3,7 @@ import DashboardCharts from "./DashboardCharts";
 import type { Vendor } from "../../types/vendor";
 import { useVendors } from "../../hooks/useVendors";
 import Loader from "../../components/Loader";
+import Footer from "../../components/Footer";
 
 export default function DashboardPage() {
   const { data: vendors = [], isLoading } = useVendors();
@@ -53,7 +54,7 @@ export default function DashboardPage() {
   }).length;
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="h-full overflow-y-auto bg-gray-50">
 
       {/* ================= CONTAINER ================= */}
       <div className="w-full mx-auto px-3 sm:px-4 md:px-6 lg:px-8 py-4 sm:py-6 space-y-6 sm:space-y-8 md:space-y-10">
@@ -106,6 +107,9 @@ export default function DashboardPage() {
         </div>
 
       </div>
+
+      {/* ================= FOOTER ================= */}
+      <Footer />
     </div>
   );
 }

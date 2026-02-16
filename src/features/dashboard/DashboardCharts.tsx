@@ -84,37 +84,37 @@ export default function DashboardCharts({ vendors }: Props) {
     }));
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-6 sm:space-y-8 md:space-y-10">
 
       {/* ================= LINE CHART ================= */}
-      <div className="bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-200 p-4 sm:p-5 md:p-6 h-64 sm:h-72 md:h-80">
-        <h3 className="text-base sm:text-lg font-semibold text-gray-800 mb-3 sm:mb-4">
+      <div className="bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-200 p-3 sm:p-4 md:p-5 lg:p-6 h-56 sm:h-64 md:h-72 lg:h-80">
+        <h3 className="text-sm sm:text-base md:text-lg font-semibold text-gray-800 mb-2 sm:mb-3 md:mb-4">
           Vendor Growth
         </h3>
 
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={lineData}>
             <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-            <XAxis dataKey="month" tick={{ fontSize: 10 }} className="text-xs sm:text-sm" />
-            <YAxis tick={{ fontSize: 10 }} className="text-xs sm:text-sm" />
+            <XAxis dataKey="month" tick={{ fontSize: 9 }} className="text-[9px] sm:text-xs" />
+            <YAxis tick={{ fontSize: 9 }} className="text-[9px] sm:text-xs" />
             <Tooltip />
             <Line
               type="monotone"
               dataKey="count"
               stroke="#6366f1"
-              strokeWidth={3}
-              dot={{ r: 4 }}
+              strokeWidth={2}
+              dot={{ r: 3 }}
             />
           </LineChart>
         </ResponsiveContainer>
       </div>
 
       {/* ================= 3 CHART GRID ================= */}
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5 md:gap-6">
 
         {/* -------- Donut Chart -------- */}
-        <div className="bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-200 p-4 sm:p-5 md:p-6 h-64 sm:h-72">
-          <h3 className="text-base sm:text-lg font-semibold text-gray-800 mb-3 sm:mb-4">
+        <div className="bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-200 p-3 sm:p-4 md:p-5 lg:p-6 h-56 sm:h-64 md:h-72">
+          <h3 className="text-sm sm:text-base md:text-lg font-semibold text-gray-800 mb-2 sm:mb-3 md:mb-4">
             Vendor Status
           </h3>
 
@@ -124,8 +124,8 @@ export default function DashboardCharts({ vendors }: Props) {
                 data={pieData}
                 dataKey="value"
                 nameKey="name"
-                innerRadius={60}
-                outerRadius={90}
+                innerRadius={50}
+                outerRadius={80}
                 paddingAngle={4}
               />
               <Tooltip />
@@ -134,16 +134,16 @@ export default function DashboardCharts({ vendors }: Props) {
         </div>
 
         {/* -------- Orders Distribution -------- */}
-        <div className="bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-200 p-4 sm:p-5 md:p-6 h-64 sm:h-72">
-          <h3 className="text-base sm:text-lg font-semibold text-gray-800 mb-3 sm:mb-4">
+        <div className="bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-200 p-3 sm:p-4 md:p-5 lg:p-6 h-56 sm:h-64 md:h-72">
+          <h3 className="text-sm sm:text-base md:text-lg font-semibold text-gray-800 mb-2 sm:mb-3 md:mb-4">
             Orders per Vendor Range
           </h3>
 
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={orderBuckets}>
               <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" />
-              <XAxis dataKey="name" tick={{ fontSize: 10 }} className="text-xs sm:text-sm" />
-              <YAxis tick={{ fontSize: 10 }} className="text-xs sm:text-sm" />
+              <XAxis dataKey="name" tick={{ fontSize: 9 }} className="text-[9px] sm:text-xs" />
+              <YAxis tick={{ fontSize: 9 }} className="text-[9px] sm:text-xs" />
               <Tooltip />
               <Bar
                 dataKey="value"
@@ -155,16 +155,16 @@ export default function DashboardCharts({ vendors }: Props) {
         </div>
 
         {/* -------- Revenue Trend -------- */}
-        <div className="bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-200 p-4 sm:p-5 md:p-6 h-64 sm:h-72">
-          <h3 className="text-base sm:text-lg font-semibold text-gray-800 mb-3 sm:mb-4">
+        <div className="bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-200 p-3 sm:p-4 md:p-5 lg:p-6 h-56 sm:h-64 md:h-72">
+          <h3 className="text-sm sm:text-base md:text-lg font-semibold text-gray-800 mb-2 sm:mb-3 md:mb-4">
             Revenue Trend (12 Months)
           </h3>
 
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={revenueData}>
               <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" />
-              <XAxis dataKey="month" tick={{ fontSize: 10 }} className="text-xs sm:text-sm" />
-              <YAxis tick={{ fontSize: 10 }} className="text-xs sm:text-sm" />
+              <XAxis dataKey="month" tick={{ fontSize: 9 }} className="text-[9px] sm:text-xs" />
+              <YAxis tick={{ fontSize: 9 }} className="text-[9px] sm:text-xs" />
               <Tooltip />
               <Area
                 type="monotone"
@@ -180,8 +180,8 @@ export default function DashboardCharts({ vendors }: Props) {
       </div>
 
       {/* ================= TOP VENDORS ================= */}
-      <div className="bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-200 p-4 sm:p-5 md:p-6 h-72 sm:h-80">
-        <h3 className="text-base sm:text-lg font-semibold text-gray-800 mb-4 sm:mb-6">
+      <div className="bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-200 p-3 sm:p-4 md:p-5 lg:p-6 h-64 sm:h-72 md:h-80">
+        <h3 className="text-sm sm:text-base md:text-lg font-semibold text-gray-800 mb-3 sm:mb-4 md:mb-6">
           Top 5 Vendors by Orders
         </h3>
 
@@ -192,13 +192,13 @@ export default function DashboardCharts({ vendors }: Props) {
             margin={{ left: 10 }}
             barCategoryGap="35%"
           >
-            <XAxis type="number" tick={{ fontSize: 10 }} className="text-xs sm:text-sm" />
+            <XAxis type="number" tick={{ fontSize: 9 }} className="text-[9px] sm:text-xs" />
             <YAxis
               dataKey="name"
               type="category"
-              width={100}
-              tick={{ fontSize: 10 }}
-              className="text-xs sm:text-sm"
+              width={80}
+              tick={{ fontSize: 9 }}
+              className="text-[9px] sm:text-xs"
             />
             <Tooltip />
             <Bar

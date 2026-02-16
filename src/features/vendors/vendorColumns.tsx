@@ -58,10 +58,10 @@ export const vendorColumns = (
       accessorKey: "businessName",
       cell: ({ row }) => (
         <div className="flex flex-col">
-          <span className="font-medium text-gray-800 truncate max-w-45 md:max-w-none">
+          <span className="font-medium text-gray-800 truncate max-w-[180px] sm:max-w-[250px] md:max-w-none">
             {row.original.businessName}
           </span>
-          <span className="text-xs text-gray-400 md:hidden">
+          <span className="text-xs text-gray-400 md:hidden truncate max-w-[180px]">
             {row.original.email}
           </span>
         </div>

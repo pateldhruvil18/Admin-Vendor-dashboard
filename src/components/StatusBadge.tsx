@@ -18,7 +18,7 @@ export default function StatusBadge({ status }: Props) {
     <span
       className={`
         inline-flex items-center
-        px-3 py-1
+        px-2 sm:px-3 py-1
         text-xs sm:text-sm
         font-medium
         rounded-full
@@ -28,7 +28,7 @@ export default function StatusBadge({ status }: Props) {
         ${statusStyles[status]}
       `}
     >
-      <span className="w-2 h-2 mr-2 rounded-full bg-current opacity-70"></span>
+      <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 mr-1.5 sm:mr-2 rounded-full bg-current opacity-70"></span>
       {status}
     </span>
   );
