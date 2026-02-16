@@ -3,7 +3,7 @@ import type { Order } from "../types/order";
 import type { Activity } from "../types/activity";
 import type { Note } from "../types/note";
 
-const BASE_URL = "http://localhost:5000";
+const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 /* 🔹 Helper for error handling */
 const handleResponse = async <T>(res: Response): Promise<T> => {

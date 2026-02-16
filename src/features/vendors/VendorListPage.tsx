@@ -21,7 +21,6 @@ import { useVendors } from "../../hooks/useVendors";
 import { useVendorStatus } from "../../hooks/useVendorStatus";
 import { useVendorDelete } from "../../hooks/useVendorDelete";
 import { vendorColumns } from "./vendorColumns";
-import Footer from "../../components/Footer";
 
 import type { Vendor, VendorStatus } from "../../types/vendor";
 
@@ -215,7 +214,7 @@ export default function VendorListPage() {
                   .getColumn("status")
                   ?.setFilterValue(e.target.value || undefined)
               }
-              className="w-full sm:w-auto sm:min-w-[200px] md:w-48 border border-gray-300 rounded-lg px-3 sm:px-4 py-2 pr-10 text-xs sm:text-sm focus:ring-2 focus:ring-indigo-400 focus:outline-none bg-white"
+              className="w-full sm:w-auto sm:min-w-50 md:w-48 border border-gray-300 rounded-lg px-3 sm:px-4 py-2 pr-10 text-xs sm:text-sm focus:ring-2 focus:ring-indigo-400 focus:outline-none bg-white"
             >
               <option value="">All Status ({statusCounts.total})</option>
               <option value="active">Active ({statusCounts.active})</option>

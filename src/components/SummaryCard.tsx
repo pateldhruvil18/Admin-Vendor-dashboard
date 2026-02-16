@@ -15,7 +15,7 @@ export default function SummaryCard({
     <div className="relative bg-white rounded-2xl p-5 shadow-sm border border-gray-100 hover:shadow-lg transition-all duration-300 group">
 
       {/* Subtle Top Accent */}
-      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-t-2xl"></div>
+      <div className="absolute top-0 left-0 w-full h-1 bg-linear-to-r from-indigo-500 to-purple-500 rounded-t-2xl"></div>
 
       <div className="flex items-center justify-between">
 

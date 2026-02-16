@@ -5,7 +5,7 @@ export default function Layout({ children }: any) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <div className="h-screen flex flex-col bg-gradient-to-br from-gray-50 via-gray-100 to-gray-200 overflow-hidden">
+    <div className="h-screen flex flex-col bg-linear-to-br from-gray-50 via-gray-100 to-gray-200 overflow-hidden">
 
       {/* ================= NAVBAR (FIXED) ================= */}
       <nav className="h-14 sm:h-16 shrink-0 bg-gray-200 border-b shadow-sm flex items-center px-3 sm:px-4 md:px-6">
