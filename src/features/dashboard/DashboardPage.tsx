@@ -1,7 +1,7 @@
 import SummaryCard from "../../components/SummaryCard";
 import DashboardCharts from "./DashboardCharts";
-import type { Vendor } from "../../types/vendor";
-import { useVendors } from "../../hooks/useVendors";
+import type { Vendor } from "../vendors/types/vendor.types";
+import { useVendors } from "../vendors/hooks/useVendorQueries";
 import Loader from "../../components/Loader";
 import Footer from "../../components/Footer";
 
@@ -57,7 +57,7 @@ export default function DashboardPage() {
     <div className="h-full overflow-y-auto bg-gray-50">
 
       {/* ================= CONTAINER ================= */}
-      <div className="w-full mx-auto px-3 sm:px-4 md:px-6 lg:px-8 py-4 sm:py-6 space-y-6 sm:space-y-8 md:space-y-10">
+      <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-6 sm:space-y-8 md:space-y-10">
 
         {/* ================= HEADER ================= */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -102,9 +102,7 @@ export default function DashboardPage() {
         </div>
 
         {/* ================= CHART SECTION ================= */}
-        <div className="bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-200 p-3 sm:p-4 md:p-6">
-          <DashboardCharts vendors={vendors} />
-        </div>
+        <DashboardCharts vendors={vendors} />
 
       </div>
 

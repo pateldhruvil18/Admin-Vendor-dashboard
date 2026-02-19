@@ -1,4 +1,4 @@
-import type { VendorStatus } from "../types/vendor";
+import type { VendorStatus } from "../types/vendor.types";
 
 interface Props {
   status: VendorStatus;
@@ -7,11 +7,11 @@ interface Props {
 export default function StatusBadge({ status }: Props) {
   const statusStyles: Record<VendorStatus, string> = {
     active:
-      "bg-green-100 text-green-700 border-green-200",
+      "bg-green-50 text-green-700 border-green-200/50",
     pending:
-      "bg-yellow-100 text-yellow-700 border-yellow-200",
+      "bg-yellow-50 text-yellow-700 border-yellow-200/50",
     suspended:
-      "bg-red-100 text-red-700 border-red-200",
+      "bg-red-50 text-red-700 border-red-200/50",
   };
 
   return (

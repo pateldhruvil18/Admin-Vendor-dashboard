@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { vendorService } from "../../api/vendorService";
+// import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query"; // Removed unused imports
+import { useVendorNotes, useVendorMutations } from "../hooks/useVendorQueries";
 
 interface Props {
   vendorId: string;
@@ -8,28 +8,11 @@ interface Props {
 
 export default function NotesSection({ vendorId }: Props) {
   const [note, setNote] = useState("");
-  const queryClient = useQueryClient();
-
   /* ================= FETCH NOTES ================= */
-  const { data: notes = [], isLoading } = useQuery({
-    queryKey: ["notes", vendorId],
-    queryFn: () => vendorService.getNotes(vendorId),
-  });
+  const { data: notes = [], isLoading } = useVendorNotes(vendorId);
 
   /* ================= ADD NOTE ================= */
-  const mutation = useMutation({
-    mutationFn: (message: string) =>
-      vendorService.addNote(vendorId, message),
-
-    onSuccess: () => {
-      setNote("");
-
-      // Better than refetch()
-      queryClient.invalidateQueries({
-        queryKey: ["notes", vendorId],
-      });
-    },
-  });
+  const { addNote: addNoteMutation } = useVendorMutations();
 
   return (
     <div className="bg-white rounded-2xl shadow-lg p-6 space-y-6">
@@ -85,11 +68,17 @@ export default function NotesSection({ vendorId }: Props) {
         />
 
         <button
-          disabled={!note.trim() || mutation.isPending}
-          onClick={() => mutation.mutate(note)}
+          disabled={!note.trim() || addNoteMutation.isPending}
+          onClick={() => {
+            if (note.trim()) {
+              addNoteMutation.mutate({ id: vendorId, message: note }, {
+                onSuccess: () => setNote("")
+              });
+            }
+          }}
           className="bg-indigo-600 hover:bg-indigo-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white px-6 py-2 rounded-lg shadow-sm transition"
         >
-          {mutation.isPending ? "Adding..." : "Add"}
+          {addNoteMutation.isPending ? "Adding..." : "Add"}
         </button>
       </div>
 

@@ -12,32 +12,23 @@ export default function SummaryCard({
   icon,
 }: Props) {
   return (
-    <div className="relative bg-white rounded-2xl p-5 shadow-sm border border-gray-100 hover:shadow-lg transition-all duration-300 group">
-
-      {/* Subtle Top Accent */}
-      <div className="absolute top-0 left-0 w-full h-1 bg-linear-to-r from-indigo-500 to-purple-500 rounded-t-2xl"></div>
-
+    <div className="bg-white rounded-xl p-6 border border-gray-200/60 shadow-xs hover:border-gray-300 transition-colors duration-200">
       <div className="flex items-center justify-between">
-
-        {/* Text Section */}
-        <div className="space-y-1">
-          <p className="text-xs sm:text-sm font-medium text-gray-500 tracking-wide">
+        <div className="space-y-1.5">
+          <p className="text-sm font-medium text-gray-900">
             {title}
           </p>
-
-          <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 group-hover:text-indigo-600 transition-colors">
+          <h2 className="text-2xl font-semibold text-gray-900 tracking-tight">
             {value}
           </h2>
         </div>
 
-        {/* Optional Icon */}
         {icon && (
-          <div className="text-indigo-500 bg-indigo-50 p-3 rounded-xl">
+          <div className="text-gray-400">
             {icon}
           </div>
         )}
       </div>
-
     </div>
   );
 }

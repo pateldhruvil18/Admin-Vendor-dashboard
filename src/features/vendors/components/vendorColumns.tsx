@@ -1,9 +1,8 @@
 import type { ColumnDef } from "@tanstack/react-table";
-import type { Vendor, VendorStatus } from "../../types/vendor";
-import StatusBadge from "../../components/StatusBadge";
+import type { Vendor, VendorStatus } from "../types/vendor.types";
+import StatusBadge from "./StatusBadge";
 
 export const vendorColumns = (
-  navigate: (path: string) => void,
   openConfirm: (vendor: Vendor, status: VendorStatus) => void
 ): ColumnDef<Vendor>[] => {
   return [
@@ -58,7 +57,7 @@ export const vendorColumns = (
       accessorKey: "businessName",
       cell: ({ row }) => (
         <div className="flex flex-col">
-          <span className="font-medium text-gray-800 truncate max-w-45 sm:max-w-62.5 md:max-w-none">
+          <span className="font-medium text-gray-800  truncate max-w-45 sm:max-w-62.5 md:max-w-none">
             {row.original.businessName}
           </span>
           <span className="text-xs text-gray-400 md:hidden truncate max-w-45">
